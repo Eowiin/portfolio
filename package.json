@@ -2,6 +2,7 @@
   "name": "ethan-saux-portfolio",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "bun@1.3.8",
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",

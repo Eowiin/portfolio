@@ -63,14 +63,15 @@ export default function CinemapPage() {
           </Link>
         </nav>
         <section className="case-hero shell" aria-labelledby="case-title">
-          <div className="case-hero__copy entrance">
-            <p className="eyebrow eyebrow--accent">Cinemap · Étude de cas</p>
+          <div className="case-hero__copy">
+            <p className="eyebrow eyebrow--accent">Étude de cas · {cinemap.category}</p>
+            <p className="case-hero__name">{cinemap.name}</p>
             <h1 id="case-title">Toutes les séances de cinéma, sur une carte.</h1>
             <p>{cinemap.summary}</p>
             <CaseActions />
           </div>
 
-          <div className="case-hero__visual entrance entrance--delayed">
+          <div className="case-hero__visual">
             <div className="case-phone">
               <div className="case-phone__speaker" aria-hidden="true" />
               <div className="case-phone__screen">

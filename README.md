@@ -1,6 +1,6 @@
 # Portfolio — Ethan Saux
 
-Portfolio personnel d’Ethan Saux, développeur full-stack freelance. Le site présente les projets, le profil et les moyens de contact, avec une étude de cas pour chaque projet : Songspot, un jeu de blind test musical, et Cinemap, la carte des séances de cinéma en France.
+Portfolio personnel d’Ethan Saux, développeur full-stack web et mobile. Le site présente les projets, le parcours, les compétences et les moyens de contact, avec une étude de cas pour Songspot, un jeu de blind test musical, et Cinemap, la carte des séances de cinéma en France.
 
 ## Stack
 
@@ -13,11 +13,11 @@ Le contenu est défini dans le dépôt. Le portfolio ne nécessite ni base de do
 
 ## Développement local
 
-Prérequis : Node.js 20.9 minimum et npm.
+Prérequis : Node.js 20.9 minimum et [Bun](https://bun.sh) 1.3. Bun installe les dépendances et lance les scripts ; Next.js tourne toujours sur Node.js.
 
 ```bash
-npm ci
-npm run dev
+bun install
+bun run dev
 ```
 
 Le site est accessible sur [localhost:3000](http://localhost:3000).
@@ -34,18 +34,18 @@ Utiliser une URL complète, sans slash final. Cette valeur sert aux métadonnée
 
 | Commande | Usage |
 | --- | --- |
-| `npm run dev` | Lancer le serveur de développement avec Webpack. |
-| `npm run build` | Générer la version de production avec Webpack. |
-| `npm start` | Servir la version de production après le build. |
-| `npm run lint` | Vérifier le code avec ESLint. |
-| `npm run typecheck` | Vérifier les types TypeScript. |
+| `bun run dev` | Lancer le serveur de développement avec Webpack. |
+| `bun run build` | Générer la version de production avec Webpack. |
+| `bun run start` | Servir la version de production après le build. |
+| `bun run lint` | Vérifier le code avec ESLint. |
+| `bun run typecheck` | Vérifier les types TypeScript. |
 
 Sur une installation neuve, générer les types Next.js avant de lancer la vérification TypeScript :
 
 ```bash
-npx next typegen
-npm run lint
-npm run typecheck
+bunx next typegen
+bun run lint
+bun run typecheck
 ```
 
 ## Organisation du projet
@@ -61,14 +61,16 @@ src/
     opengraph-image.tsx       Image de partage social
     robots.ts                Règles d’indexation
     sitemap.ts               Liste des pages à indexer
-  components/                En-tête, pied de page, cartes et galerie
+  components/                En-tête, pied de page, blocs projets et galerie
   data/
-    site.ts                  Identité, description et liens de contact
+    site.ts                  Identité, description, liens de contact et CV
+    profile.ts               Expériences, formation, langues et compétences
     projects.ts              Données, captures et liens des projets
 public/images/<projet>/      Logos et captures de la galerie
+public/cv-ethan-saux.pdf     CV téléchargeable
 ```
 
-Pour modifier les coordonnées ou la présentation générale, éditer `src/data/site.ts`. Les informations et captures des projets se trouvent dans `src/data/projects.ts` ; le texte détaillé de chaque projet est dans `src/app/projects/<projet>/page.tsx`. La couleur d’accent d’un projet se règle dans `src/app/globals.css` (classe `.theme-<projet>`).
+Pour modifier les coordonnées, la présentation générale ou le CV, éditer `src/data/site.ts`. Le parcours, la formation et les compétences sont dans `src/data/profile.ts` (une liste vide masque la section). Pour remplacer le CV, écraser `public/cv-ethan-saux.pdf`. Les informations et captures des projets se trouvent dans `src/data/projects.ts` (`caseStudy: true` affiche le projet en grand avec un lien vers son étude de cas, sinon il apparaît dans la liste « Aussi ») ; le texte détaillé de chaque projet est dans `src/app/projects/<projet>/page.tsx`. La couleur d’accent d’un projet se règle dans `src/app/globals.css` (classe `.theme-<projet>`).
 
 L’ajout d’une nouvelle page projet nécessite aussi de mettre à jour `src/app/sitemap.ts`.
 
@@ -282,6 +284,6 @@ Références : [cache Docker dans GitHub Actions](https://docs.docker.com/build/
 
 ## Fichiers versionnés
 
-Le dépôt contient le code, les configurations, `package-lock.json`, `.env.example` et les visuels utilisés.
+Le dépôt contient le code, les configurations, `bun.lock`, `.env.example` et les visuels utilisés.
 
 Les dépendances, builds, fichiers d’environnement locaux, archives et fichiers de travail sont exclus via `.gitignore`. Le dossier local `local-assets/`, également ignoré, conserve les captures inutilisées hors de `public/`. `next-env.d.ts` est généré par Next.js.

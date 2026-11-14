@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Songspot — Étude de cas",
     description:
-      "Le blind test musical, à jouer seul ou en duel. 50 000+ inscrits sur iOS, Android et le Web.",
+      "Le blind test musical, à jouer seul ou en duel. 60 000+ inscrits sur iOS, Android et le Web.",
   },
 };
 
@@ -37,8 +37,9 @@ export default function SongspotPage() {
           </Link>
         </nav>
         <section className="case-hero shell" aria-labelledby="case-title">
-          <div className="case-hero__copy entrance">
-            <p className="eyebrow eyebrow--accent">Songspot · Étude de cas</p>
+          <div className="case-hero__copy">
+            <p className="eyebrow eyebrow--accent">Étude de cas · {songspot.category}</p>
+            <p className="case-hero__name">{songspot.name}</p>
             <h1 id="case-title">Le blind test musical, à jouer seul ou en duel.</h1>
             <p>{songspot.summary}</p>
             <div className="case-actions">
@@ -66,10 +67,20 @@ export default function SongspotPage() {
               >
                 Découvrir Songspot ↗
               </a>
+              {songspot.links.source && (
+                <a
+                  className="text-link"
+                  href={songspot.links.source}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Code sur GitHub ↗
+                </a>
+              )}
             </div>
           </div>
 
-          <div className="case-hero__visual entrance entrance--delayed">
+          <div className="case-hero__visual">
             <div className="case-phone">
               <div className="case-phone__speaker" aria-hidden="true" />
               <div className="case-phone__screen">
@@ -88,7 +99,7 @@ export default function SongspotPage() {
           <dl className="case-facts">
             <div>
               <dt>Audience</dt>
-              <dd>50 000+ inscrits</dd>
+              <dd>60 000+ inscrits</dd>
             </div>
             <div>
               <dt>Plateformes</dt>
@@ -137,8 +148,8 @@ export default function SongspotPage() {
           </div>
           <div className="result-block">
             <p className="eyebrow eyebrow--accent">Résultat</p>
-            <strong>56 000</strong>
-            <p className="result-block__label">inscrits · début octobre 2026</p>
+            <strong>60 000+</strong>
+            <p className="result-block__label">inscrits</p>
             <strong>600 à 900</strong>
             <p className="result-block__label">utilisateurs actifs par jour</p>
             <p className="result-block__note">
@@ -221,6 +232,16 @@ export default function SongspotPage() {
               >
                 Découvrir Songspot ↗
               </a>
+              {songspot.links.source && (
+                <a
+                  className="text-link"
+                  href={songspot.links.source}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Code sur GitHub ↗
+                </a>
+              )}
             </div>
           </div>
         </section>

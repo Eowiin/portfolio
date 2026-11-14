@@ -10,22 +10,30 @@ export type Project = {
   slug: string;
   name: string;
   category: string;
-  logo: string;
-  /** Chiffre clé affiché sur la carte de l’accueil. */
-  metric: string;
+  logo?: string;
+  /** true = une page /projects/<slug> existe. */
+  caseStudy: boolean;
+  /** Chiffre clé affiché en grand sur l’accueil. */
+  highlight?: {
+    value: string;
+    label: string;
+  };
+  /** Faits courts affichés sous le chiffre clé. */
+  facts: string[];
+  role: string;
   appStoreAchievement?: {
     value: string;
     label: string;
   };
   platforms: string[];
   technologies: string[];
-  publishedAt: string;
+  period: string;
   summary: string;
   images: ProjectImage[];
   links: {
     appStore?: string;
     playStore?: string;
-    website: string;
+    website?: string;
     source?: string;
   };
 };
@@ -36,14 +44,17 @@ export const projects: Project[] = [
     name: "Songspot",
     category: "Blind test musical",
     logo: "/images/songspot/logo.png",
-    metric: "50 000+ inscrits",
+    caseStudy: true,
+    highlight: { value: "60 000+", label: "inscrits" },
+    facts: ["600 à 900 joueurs actifs par jour", "1v1 en temps réel, classement ELO"],
+    role: "Seul, de la conception à la maintenance",
     appStoreAchievement: {
       value: "Top 7",
       label: "atteint dans la catégorie Musique de l’App Store",
     },
     platforms: ["iOS", "Android", "Web"],
     technologies: ["Flutter", "Django"],
-    publishedAt: "mars 2026",
+    period: "depuis mars 2026",
     summary:
       "Songspot est une application de blind test disponible sur mobile et sur le web. Les joueurs écoutent un extrait, identifient le morceau et tentent d’enchaîner les bonnes réponses pour améliorer leur score.",
     images: [
@@ -96,6 +107,7 @@ export const projects: Project[] = [
       playStore:
         "https://play.google.com/store/apps/details?id=com.songspot.app",
       website: "https://songspot.eowinstudio.com/",
+      source: "https://github.com/Eowiin/SongSpot",
     },
   },
   {
@@ -103,10 +115,13 @@ export const projects: Project[] = [
     name: "Cinemap",
     category: "Carte des séances de cinéma",
     logo: "/images/cinemap/logo.svg",
-    metric: "3 000+ cinémas en France",
+    caseStudy: true,
+    highlight: { value: "3 000+", label: "cinémas en France" },
+    facts: ["Séances de la semaine, mises à jour chaque nuit", "Backend Rust, sans compte ni cookie"],
+    role: "Seul, du backend Rust à la PWA",
     platforms: ["Web", "PWA"],
     technologies: ["Rust", "Svelte"],
-    publishedAt: "octobre 2026",
+    period: "depuis octobre 2026",
     summary:
       "Cinemap réunit sur une carte plus de 3 000 cinémas français et leurs séances de la semaine. On y trouve ce qui passe près de chez soi, où voir un film et à quelle heure, puis on compose son programme de la journée.",
     images: [
@@ -142,6 +157,23 @@ export const projects: Project[] = [
     links: {
       website: "https://cinemap.ethansaux.fr/",
       source: "https://github.com/Eowiin/Cinemap",
+    },
+  },
+  {
+    slug: "playfit",
+    name: "Playfit",
+    category: "Jeu d’exercice par vision par ordinateur",
+    caseStudy: false,
+    facts: ["Projet de fin d’études Epitech", "Publié sur l’App Store et Google Play"],
+    role: "Tech lead d’une équipe de 4",
+    platforms: ["iOS", "Android"],
+    technologies: ["Flutter", "Django", "MediaPipe"],
+    period: "sept. 2024 – févr. 2026",
+    summary:
+      "Une application qui fait bouger les joueurs devant la caméra de leur téléphone. J’ai mené l’équipe du planning des sprints jusqu’aux stores, écrit le backend Django, participé à l’app Flutter et développé le suivi des angles articulaires.",
+    images: [],
+    links: {
+      source: "https://github.com/Playfit-app/Playfit",
     },
   },
 ];

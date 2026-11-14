@@ -1,97 +1,206 @@
-import Link from "next/link";
-import { PhoneComposition } from "@/components/phone-composition";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectFeature, ProjectRow } from "@/components/project-feature";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { projects } from "@/data/projects";
+import { education, experiences, languages, skills } from "@/data/profile";
+import { projects, songspot } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 
+const featured = projects.filter((project) => project.caseStudy);
+const others = projects.filter((project) => !project.caseStudy);
+const marqueeItems = ["Django", "Laravel", "Flutter", "Angular", "PostgreSQL", "Rust", "C++", "Docker"];
+
+function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
+  return (
+    <p className="section-label mono">
+      <span>{number}</span>
+      {children}
+    </p>
+  );
+}
+
 export default function Home() {
-  const visibleContactLinks = siteConfig.contactLinks.filter(
-    (link) => link.href !== null,
+  const externalLinks = siteConfig.contactLinks.filter(
+    (link) => link.href !== null && link.label !== "Email",
   );
 
   return (
     <div id="top" className="home-page">
       <SiteHeader />
       <main id="contenu">
-        <section className="hero shell" aria-labelledby="hero-title">
-          <div className="hero__copy entrance">
-            <p className="eyebrow">Conception · Développement · Publication</p>
-            <h1 id="hero-title">Je transforme des idées en produits numériques.</h1>
-            <p className="hero__description">
-              De la conception à la mise en ligne, je crée des applications
-              pensées pour être réellement utilisées.
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="shell hero__inner">
+            <p className="hero__meta mono">
+              {siteConfig.role} · Web &amp; mobile · {siteConfig.location}
             </p>
-            <p className="hero__availability">
-              Développeur full-stack freelance · Distanciel privilégié · Paris et alentours
+            <h1 id="hero-title" className="hero__name">
+              <span>Ethan</span>
+              <span>Saux</span>
+            </h1>
+            <p className="hero__intro">
+              Diplômé d’Epitech, je travaille surtout côté backend&nbsp;: SaaS
+              B2B, outils d’infrastructure et applications mobiles grand public.
             </p>
-            <Link className="button button--outline" href="#projets">
-              Voir les projets
-            </Link>
-          </div>
-          <div className="entrance entrance--delayed">
-            <PhoneComposition />
+            <a className="hero__proof" href="#projets">
+              <strong>{songspot.highlight?.value}</strong>
+              <span>
+                {songspot.highlight?.label} sur Songspot, le blind test que
+                j’ai créé et que je maintiens seul →
+              </span>
+            </a>
           </div>
         </section>
 
-        <section className="projects-section shell" id="projets" aria-labelledby="projects-title">
-          <div className="section-heading">
-            <p className="eyebrow">Projets sélectionnés</p>
-            <h2 id="projects-title">Des produits lancés, utilisés et améliorés.</h2>
-          </div>
-          <div className="project-list">
-            {projects.map((project) => (
-              <ProjectCard project={project} key={project.slug} />
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee__track">
+            {[0, 1].map((copy) => (
+              <p key={copy}>
+                {marqueeItems.concat(marqueeItems).map((item, index) => (
+                  <span key={`${item}-${index}`}>{item}</span>
+                ))}
+              </p>
             ))}
           </div>
+        </div>
+
+        <section className="projects" id="projets" aria-labelledby="projects-title">
+          <div className="shell projects__heading">
+            <SectionLabel number="01">Projets</SectionLabel>
+            <h2 id="projects-title">Des applications en ligne, utilisées tous les jours.</h2>
+          </div>
+          {featured.map((project, index) => (
+            <ProjectFeature
+              project={project}
+              index={index}
+              reversed={index % 2 === 1}
+              key={project.slug}
+            />
+          ))}
+          {others.length > 0 && (
+            <div className="shell projects__others">
+              <p className="projects__others-title mono">Aussi</p>
+              {others.map((project) => (
+                <ProjectRow project={project} key={project.slug} />
+              ))}
+            </div>
+          )}
         </section>
 
-        <section className="about-section shell" id="a-propos" aria-labelledby="about-title">
-          <div>
-            <p className="eyebrow">À propos</p>
-            <h2 id="about-title">Du besoin concret au produit final.</h2>
-          </div>
-          <div className="about-section__copy">
-            <p>
-              Je suis Ethan Saux, développeur full-stack freelance. J’ai terminé
-              mes études à Epitech. J’aime partir d’un besoin concret, construire une première
-              version, la publier puis l’améliorer grâce aux retours de ses
-              utilisateurs.
-            </p>
-            <p>
-              Mon parcours m’a amené à travailler sur des applications mobiles,
-              des backends et des produits utilisés en conditions réelles. Je
-              porte une attention particulière à la simplicité, à l’expérience
-              utilisateur et à la fiabilité du produit final.
-            </p>
-          </div>
-        </section>
-
-        <section className="contact-section" id="contact" aria-labelledby="contact-title">
-          <div className="contact-section__light" aria-hidden="true" />
-          <div className="shell contact-section__inner">
-            <p className="eyebrow">Contact</p>
-            <h2 id="contact-title">Un projet à développer ensemble&nbsp;?</h2>
-            <p>
-              Je recherche des missions freelance, de préférence en distanciel.
-              Je peux également intervenir en présentiel à Paris et ses alentours.
-            </p>
-            {visibleContactLinks.length > 0 && (
-              <ul className="contact-links">
-                {visibleContactLinks.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href ?? undefined}
-                      target={link.label === "Email" ? undefined : "_blank"}
-                      rel={link.label === "Email" ? undefined : "noreferrer"}
-                    >
-                      {link.label === "Email" ? link.href?.replace("mailto:", "") : link.label} ↗
-                    </a>
+        {experiences.length > 0 && (
+          <section className="career" id="parcours" aria-labelledby="career-title">
+            <div className="shell career__inner">
+              <div className="career__aside">
+                <SectionLabel number="02">Parcours</SectionLabel>
+                <h2 id="career-title">Expériences</h2>
+                {siteConfig.cv && (
+                  <a className="button button--ink" href={siteConfig.cv} target="_blank" rel="noreferrer">
+                    Télécharger le CV ↓
+                  </a>
+                )}
+              </div>
+              <ol className="timeline">
+                {experiences.map((job) => (
+                  <li className="timeline__item" key={`${job.company}-${job.start}`}>
+                    <p className="timeline__period mono">
+                      {job.start} – {job.end ?? "aujourd’hui"}
+                    </p>
+                    <div className="timeline__body">
+                      <h3>
+                        {job.company}
+                        {job.kind && <span className="timeline__kind mono">{job.kind}</span>}
+                      </h3>
+                      <p className="timeline__role">
+                        {job.role}
+                        {job.context && <span> · {job.context}</span>}
+                      </p>
+                      {job.path && <p className="timeline__path mono">{job.path}</p>}
+                      <ul className="timeline__highlights">
+                        {job.highlights.map((highlight) => (
+                          <li key={highlight}>{highlight}</li>
+                        ))}
+                      </ul>
+                      {job.stack.length > 0 && (
+                        <p className="timeline__stack mono">{job.stack.join(" / ")}</p>
+                      )}
+                    </div>
                   </li>
                 ))}
-              </ul>
+              </ol>
+            </div>
+
+            {education.length > 0 && (
+              <div className="shell education">
+                <h2 className="education__title mono">Formation</h2>
+                <ul className="education__list">
+                  {education.map((item) => (
+                    <li key={item.school}>
+                      <p className="education__period mono">{item.period}</p>
+                      <h3>{item.school}</h3>
+                      <p>
+                        {item.title}
+                        {item.place && <> · {item.place}</>}
+                      </p>
+                      {item.note && <p className="education__note">{item.note}</p>}
+                    </li>
+                  ))}
+                  {languages.length > 0 && (
+                    <li className="education__languages">
+                      <p className="education__period mono">Langues</p>
+                      {languages.map((language) => (
+                        <p key={language}>{language}</p>
+                      ))}
+                    </li>
+                  )}
+                </ul>
+              </div>
             )}
+          </section>
+        )}
+
+        {skills.length > 0 && (
+          <section className="skills" id="competences" aria-labelledby="skills-title">
+            <div className="shell">
+              <div className="skills__heading">
+                <SectionLabel number="03">Stack</SectionLabel>
+                <h2 id="skills-title">Compétences</h2>
+                <p className="skills__intro">
+                  Ce que j’ai utilisé en entreprise ou sur des projets publiés.
+                </p>
+              </div>
+              <dl className="skills__list">
+                {skills.map((group) => (
+                  <div className="skills__row" key={group.domain}>
+                    <dt className="mono">{group.domain}</dt>
+                    <dd className="skills__items">{group.items.join(" / ")}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        )}
+
+        <section className="contact" id="contact" aria-labelledby="contact-title">
+          <div className="shell contact__inner">
+            <SectionLabel number="04">Contact</SectionLabel>
+            <h2 id="contact-title">Une question, un projet, une opportunité&nbsp;? Écrivez-moi.</h2>
+            <a className="contact__email" href={`mailto:${siteConfig.email}`}>
+              {siteConfig.email}
+            </a>
+            <ul className="contact__links">
+              {externalLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href ?? undefined} target="_blank" rel="noreferrer">
+                    {link.label} ↗
+                  </a>
+                </li>
+              ))}
+              {siteConfig.cv && (
+                <li>
+                  <a href={siteConfig.cv} target="_blank" rel="noreferrer">
+                    CV (PDF) ↓
+                  </a>
+                </li>
+              )}
+            </ul>
           </div>
         </section>
       </main>

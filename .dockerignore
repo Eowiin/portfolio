@@ -1,6 +1,6 @@
 **
 !package.json
-!package-lock.json
+!bun.lock
 !next.config.ts
 !tsconfig.json
 !postcss.config.mjs

@@ -6,12 +6,17 @@ export type ContactLink = {
 export const siteConfig = {
   name: "Ethan Saux",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  title: "Ethan Saux — Développeur full-stack freelance",
+  title: "Ethan Saux — Développeur full-stack",
+  role: "Développeur full-stack",
   description:
-    "Ethan Saux, développeur full-stack freelance. Applications mobiles et web, en distanciel de préférence ou en présentiel à Paris et ses alentours.",
+    "Portfolio d’Ethan Saux, développeur full-stack web et mobile. Projets en production, parcours et compétences.",
+  location: "Paris",
+  email: "contact@ethansaux.fr",
+  /** Fichier dans public/. Mettre null pour masquer tous les boutons CV. */
+  cv: "/cv-ethan-saux.pdf" as string | null,
   contactLinks: [
     { label: "Email", href: "mailto:contact@ethansaux.fr" },
-    { label: "LinkedIn", href: null },
-    { label: "GitHub", href: null },
+    { label: "GitHub", href: "https://github.com/Eowiin" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/ethan-saux" },
   ] satisfies ContactLink[],
 };
