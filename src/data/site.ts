@@ -13,7 +13,9 @@ export const siteConfig = {
   location: "Paris",
   email: "contact@ethansaux.fr",
   /** Fichier dans public/. Mettre null pour masquer tous les boutons CV. */
-  cv: "/cv-ethan-saux.pdf" as string | null,
+  cv: "/cv-ethan-saux-fr.pdf" as string | null,
+  /** Version anglaise du CV, dans public/. null pour la masquer. */
+  cvEn: "/cv-ethan-saux-en.pdf" as string | null,
   contactLinks: [
     { label: "Email", href: "mailto:contact@ethansaux.fr" },
     { label: "GitHub", href: "https://github.com/Eowiin" },

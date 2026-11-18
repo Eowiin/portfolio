@@ -85,9 +85,9 @@ export const experiences: Experience[] = [
 export const education: Education[] = [
   {
     school: "Epitech Paris",
-    title: "MSc Computer Science",
+    title: "Diplôme en informatique (bac + 5)",
     period: "2021 – 2026",
-    note: "Diplôme bac + 5 et titre RNCP de niveau 7",
+    note: "Titre RNCP de niveau 7",
   },
   {
     school: "Inha University",

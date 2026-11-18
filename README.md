@@ -67,10 +67,11 @@ src/
     profile.ts               Expériences, formation, langues et compétences
     projects.ts              Données, captures et liens des projets
 public/images/<projet>/      Logos et captures de la galerie
-public/cv-ethan-saux.pdf     CV téléchargeable
+public/cv-ethan-saux-fr.pdf  CV téléchargeable (français)
+public/cv-ethan-saux-en.pdf  CV téléchargeable (anglais)
 ```
 
-Pour modifier les coordonnées, la présentation générale ou le CV, éditer `src/data/site.ts`. Le parcours, la formation et les compétences sont dans `src/data/profile.ts` (une liste vide masque la section). Pour remplacer le CV, écraser `public/cv-ethan-saux.pdf`. Les informations et captures des projets se trouvent dans `src/data/projects.ts` (`caseStudy: true` affiche le projet en grand avec un lien vers son étude de cas, sinon il apparaît dans la liste « Aussi ») ; le texte détaillé de chaque projet est dans `src/app/projects/<projet>/page.tsx`. La couleur d’accent d’un projet se règle dans `src/app/globals.css` (classe `.theme-<projet>`).
+Pour modifier les coordonnées, la présentation générale ou le CV, éditer `src/data/site.ts`. Le parcours, la formation et les compétences sont dans `src/data/profile.ts` (une liste vide masque la section). Pour remplacer le CV, écraser `public/cv-ethan-saux-fr.pdf` (français) et `public/cv-ethan-saux-en.pdf` (anglais). Les informations et captures des projets se trouvent dans `src/data/projects.ts` (`caseStudy: true` affiche le projet en grand avec un lien vers son étude de cas, sinon il apparaît dans la liste « Aussi ») ; le texte détaillé de chaque projet est dans `src/app/projects/<projet>/page.tsx`. La couleur d’accent d’un projet se règle dans `src/app/globals.css` (classe `.theme-<projet>`).
 
 L’ajout d’une nouvelle page projet nécessite aussi de mettre à jour `src/app/sitemap.ts`.
 

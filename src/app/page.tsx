@@ -96,6 +96,11 @@ export default function Home() {
                     Télécharger le CV ↓
                   </a>
                 )}
+                {siteConfig.cvEn && (
+                  <a className="text-link mono" href={siteConfig.cvEn} target="_blank" rel="noreferrer" hrefLang="en">
+                    English resume ↓
+                  </a>
+                )}
               </div>
               <ol className="timeline">
                 {experiences.map((job) => (
