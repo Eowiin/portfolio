@@ -4,14 +4,20 @@ import Link from "next/link";
 import { ProjectGallery } from "@/components/project-gallery";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { JsonLd } from "@/components/json-ld";
 import { cinemap } from "@/data/projects";
+import { cinemapJsonLd } from "@/data/structured-data";
 import listCapture from "@/assets/cinemap/list.webp";
 
 export const metadata: Metadata = {
   title: "Cinemap",
   description:
     "Étude de cas Cinemap : la carte des cinémas de France et de leurs séances, avec un backend Rust et une PWA Svelte, par Ethan Saux.",
+  alternates: {
+    canonical: "/projects/cinemap",
+  },
   openGraph: {
+    url: "/projects/cinemap",
     title: "Cinemap — Étude de cas",
     description:
       "Ce qui passe près de chez soi, où voir un film et à quelle heure. Plus de 3 000 cinémas en France, séances mises à jour chaque nuit.",
@@ -55,6 +61,7 @@ function CaseActions({ centered = false }: { centered?: boolean }) {
 export default function CinemapPage() {
   return (
     <div id="top" className="case-page theme-cinemap">
+      <JsonLd data={cinemapJsonLd} />
       <SiteHeader />
       <main id="contenu">
         <nav className="case-navigation shell" aria-label="Retour aux projets">

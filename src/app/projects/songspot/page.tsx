@@ -4,14 +4,20 @@ import Link from "next/link";
 import { ProjectGallery } from "@/components/project-gallery";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { JsonLd } from "@/components/json-ld";
 import { songspot } from "@/data/projects";
+import { songspotJsonLd } from "@/data/structured-data";
 import statsCapture from "@/assets/songspot/stats.webp";
 
 export const metadata: Metadata = {
   title: "Songspot",
   description:
     "Étude de cas Songspot : un blind test musical mobile et web conçu et développé de bout en bout par Ethan Saux.",
+  alternates: {
+    canonical: "/projects/songspot",
+  },
   openGraph: {
+    url: "/projects/songspot",
     title: "Songspot — Étude de cas",
     description:
       "Le blind test musical, à jouer seul ou en duel. 60 000+ inscrits sur iOS, Android et le Web.",
@@ -29,6 +35,7 @@ const features = [
 export default function SongspotPage() {
   return (
     <div id="top" className="case-page">
+      <JsonLd data={songspotJsonLd} />
       <SiteHeader />
       <main id="contenu">
         <nav className="case-navigation shell" aria-label="Retour aux projets">

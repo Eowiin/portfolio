@@ -1,9 +1,11 @@
 import { ProjectFeature, ProjectRow } from "@/components/project-feature";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { JsonLd } from "@/components/json-ld";
 import { education, experiences, languages, skills } from "@/data/profile";
 import { projects, songspot } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { personJsonLd } from "@/data/structured-data";
 
 const featured = projects.filter((project) => project.caseStudy);
 const others = projects.filter((project) => !project.caseStudy);
@@ -25,6 +27,7 @@ export default function Home() {
 
   return (
     <div id="top" className="home-page">
+      <JsonLd data={personJsonLd} />
       <SiteHeader />
       <main id="contenu">
         <section className="hero" aria-labelledby="hero-title">
@@ -33,7 +36,7 @@ export default function Home() {
               {siteConfig.role} · Web &amp; mobile · {siteConfig.location}
             </p>
             <h1 id="hero-title" className="hero__name">
-              <span>Ethan</span>
+              <span>Ethan</span>{" "}
               <span>Saux</span>
             </h1>
             <p className="hero__intro">
