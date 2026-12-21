@@ -23,6 +23,9 @@ export const metadata: Metadata = {
     template: "%s — Ethan Saux",
   },
   description: siteConfig.description,
+  alternates: {
+    canonical: "/",
+  },
   applicationName: "Portfolio d’Ethan Saux",
   authors: [{ name: "Ethan Saux" }],
   creator: "Ethan Saux",
@@ -32,6 +35,7 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     siteName: "Ethan Saux",
+    url: "/",
   },
 };
 
