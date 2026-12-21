@@ -120,8 +120,7 @@ lancer **Build and deploy portfolio** dans Actions.
 
 Nginx est déjà installé pour Songspot et les autres services. Le portfolio publie
 seulement `127.0.0.1:3001`. Le fichier `deploy/nginx.conf` contient un serveur dédié
-à `ethansaux.fr`, et redirige `www.ethansaux.fr` et l’ancien domaine
-`eowinstudio.com` vers lui en 301.
+à `ethansaux.fr`, et redirige `www.ethansaux.fr` vers lui en 301.
 Les commandes suivantes servent uniquement à préparer un **nouveau VPS**, après
 son premier déploiement réussi :
 
@@ -139,7 +138,7 @@ de chaque domaine vers sa propre IP, corriger tout AAAA inadapté, puis activer
 HTTPS après propagation :
 
 ```bash
-sudo certbot --nginx -d ethansaux.fr -d www.ethansaux.fr -d eowinstudio.com
+sudo certbot --nginx -d ethansaux.fr -d www.ethansaux.fr
 ```
 
 Certbot ajoute un bloc HTTPS à chaque serveur, y compris celui des redirections.
